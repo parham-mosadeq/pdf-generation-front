@@ -8,6 +8,8 @@ const BATCH_DELAY = 2000;
 const PRINT_SPOOL_WAIT = 10000; // Wait for print job to spool
 
 import IranYekan from "./assets/IRANYekanRegular.ttf";
+import gardeshgariFontBase64 from "./assets/font.base";
+import { bNazaninBase64, bYekanBase64 } from "./assets/bTri.base";
 
 export default function PrintExample() {
   const handlePrint = async () => {
@@ -64,16 +66,54 @@ export default function PrintExample() {
           <head>
             <title>تست</title>
             <style>
+
+              @font-face {
+                 font-family: "byekan";
+                 src: url("data:font/ttf;base64,${bNazaninBase64}") format('woff');
+              }
+      
+              @media print {
+                @page {
+                  @bottom-right {
+                    content: '';
+                  }
+                  
+
+                  @bottom-center {
+                    content: '';
+                  }
+
+                  @bottom-left {
+                    content: '';
+                  }
+
+
+                  @top-right {
+                    content: '';
+                  }
+                  
+
+                  @top-center {
+                    content: '';
+                  }
+
+                  @top-left {
+                    content: '';
+                  }
+                }
+              }
               @page {
                 size: A5;
                 margin: 10mm;
               }
 
               body {
-                font-family:${IranYekan};
                 margin: 0;
                 padding: 0;
+                font-family: byekan;
               }
+     
+    
             </style>
           </head>
           <body>
