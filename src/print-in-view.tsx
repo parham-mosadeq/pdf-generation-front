@@ -17,9 +17,8 @@ function LazyPrintPage({ html, idx }: { html: string; idx: number }) {
 
   return (
     <div ref={ref}>
-      <div>{idx + 1}</div>
       {isInViewport ? (
-        <PrintPage html={html} />
+        <PrintPage html={html} idx={idx + 1} />
       ) : (
         <div className="print-page print-page-placeholder">Loading page...</div>
       )}
@@ -30,7 +29,7 @@ function LazyPrintPage({ html, idx }: { html: string; idx: number }) {
 export default function PrintInView() {
   const documents = useMemo<PrintDocument[]>(
     () =>
-      Array.from({ length: 10000 }, (_, index) => ({
+      Array.from({ length: 1000 }, (_, index) => ({
         id: String(index),
         html: htmlContent,
       })),
