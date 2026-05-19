@@ -32,17 +32,6 @@ export function chunkArray<T>(items: T[], size: number): T[][] {
   return result;
 }
 
-// printBatch.ts
-//
-// This version works reliably even when:
-/// - Saving as PDF
-// - No physical printer is connected
-// - Using Chrome/Edge
-//
-// Why your previous version failed:
-// `window.afterprint` is not reliable for iframe printing.
-// Instead, we listen on the iframe's own window.
-
 export async function printBatch(documents: string[], idx: number) {
   return new Promise<void>((resolve) => {
     const iframe = document.createElement("iframe");
@@ -152,14 +141,14 @@ export async function batchPrint(documents: string[], batchSize = 100) {
   for (let index = 0; index < batches.length; index++) {
     await printBatch(batches[index], index);
 
-    // const shouldContinue = window.confirm(
-    //   `Batch ${index + 1} of ${
-    //     batches.length
-    //   } completed.\n\nContinue to the next batch?`
-    // );
+    const shouldContinue = window.confirm(
+      `Batch ${index + 1} of ${
+        batches.length
+      } completed.\n\nContinue to the next batch?`
+    );
 
-    // if (!shouldContinue) {
-    //   break;
-    // }
+    if (!shouldContinue) {
+      break;
+    }
   }
 }
