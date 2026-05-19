@@ -7,10 +7,6 @@ const PAGE_BREAK = '<div style="page-break-after: always;"></div>';
 const BATCH_DELAY = 2000;
 const PRINT_SPOOL_WAIT = 10000; // Wait for print job to spool
 
-import IranYekan from "./assets/IRANYekanRegular.ttf";
-import gardeshgariFontBase64 from "./assets/font.base";
-import { bNazaninBase64, bYekanBase64 } from "./assets/bTri.base";
-
 export default function PrintExample() {
   const handlePrint = async () => {
     const overallStartTime = performance.now();

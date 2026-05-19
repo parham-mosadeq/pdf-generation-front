@@ -1,11 +1,9 @@
-import "./App.css";
-import PrintExample from "./Printer";
+import PrintInView from "./print-in-view";
 
 function App() {
   return (
     <div>
-      hello
-      <PrintExample />
+      <PrintInView />
     </div>
   );
 }

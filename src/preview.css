@@ -1,0 +1,46 @@
+.print-preview-container {
+  padding: 2rem;
+}
+
+.print-page {
+  width: 210mm;
+  margin: 0 auto;
+  min-height: 297mm;
+  margin: 0 auto 2rem;
+  padding: 20mm;
+  box-sizing: border-box;
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 10px 30px rgb(0 0 0 / 0.08);
+  overflow: hidden;
+}
+
+.print-page-placeholder {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #9ca3af;
+}
+
+@media print {
+  body {
+    background: white;
+  }
+
+  .print-preview-container {
+    padding: 0;
+  }
+
+  .print-page {
+    margin: 0;
+    padding: 0;
+    box-shadow: none;
+    border-radius: 0;
+    page-break-after: always;
+    break-after: page;
+  }
+
+  .print-page-placeholder {
+    display: none;
+  }
+}
